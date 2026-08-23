@@ -1,8 +1,19 @@
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 import config
+from routers.asr import router as asr_router
+from routers.extract import router as extract_router
+from routers.finalize import router as finalize_router
+from routers.search import router as search_router
 from routers.upload import router as upload_router
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+)
 
 app = FastAPI(title="语音约碰面后端")
 
@@ -27,6 +38,10 @@ app.add_middleware(
 )
 
 app.include_router(upload_router)
+app.include_router(asr_router)
+app.include_router(extract_router)
+app.include_router(search_router)
+app.include_router(finalize_router)
 
 
 @app.get("/")
